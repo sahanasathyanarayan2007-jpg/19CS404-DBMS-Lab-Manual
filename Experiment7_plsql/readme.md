@@ -33,11 +33,24 @@ END;
 - Declare two numeric variables and initialize them.
 - Use an `IF` statement to compare the values.
 - Display the greater number using `DBMS_OUTPUT.PUT_LINE`.
+```
+DECLARE
+    num1 NUMBER := 50;
+    num2 NUMBER := 80;
+BEGIN
+    IF num1 > num2 THEN
+        DBMS_OUTPUT.PUT_LINE('Greater number is: ' || num1);
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Greater number is: ' || num2);
+    END IF;
+END;
+/
+```
 
 **Expected Output:**  
 Greater number is: 80
+<img width="228" height="177" alt="image" src="https://github.com/user-attachments/assets/a263e87e-1ec3-43f0-8970-507d428188bb" />
 
----
 
 ## 2. Write a PL/SQL program to Calculate Sum of First N Natural Numbers
 
@@ -47,10 +60,26 @@ Greater number is: 80
 - Use a `WHILE` loop to iterate from 1 to `n`, adding each number to the sum.
 - Display the result using `DBMS_OUTPUT.PUT_LINE`.
 
+```
+DECLARE
+    n NUMBER := 10;
+    i NUMBER := 1;
+    total NUMBER := 0;
+BEGIN
+    WHILE i <= n LOOP
+        total := total + i;
+        i := i + 1;
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('Sum of first ' || n || ' natural numbers is: ' || total);
+END;
+/
+```
 **Expected Output:**  
 Sum of first 10 natural numbers is: 55
 
----
+<img width="328" height="185" alt="image" src="https://github.com/user-attachments/assets/cac2649c-a873-4862-9cd4-dbd1a632bd11" />
+
 
 ## 3. Write a PL/SQL program to generate Fibonacci series
 
@@ -59,12 +88,35 @@ Sum of first 10 natural numbers is: 55
 - Initialize the first two Fibonacci numbers (0 and 1).
 - Use a loop to generate the next terms using the formula `c = a + b`.
 - Print each term in the series.
+```
+DECLARE
+    n NUMBER := 7;
+    a NUMBER := 0;
+    b NUMBER := 1;
+    c NUMBER;
+    i NUMBER := 1;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Fibonacci sequence:');
 
+    WHILE i <= n LOOP
+        DBMS_OUTPUT.PUT(a || ', ');
+
+        c := a + b;
+        a := b;
+        b := c;
+
+        i := i + 1;
+    END LOOP;
+
+    DBMS_OUTPUT.NEW_LINE;
+END;
+/
+```
 **Expected Output:**  
 n = 7  
 Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
+<img width="323" height="161" alt="image" src="https://github.com/user-attachments/assets/56a2e38d-b5c2-4b08-960e-c649730260dc" />
 
----
 
 ## 4. Write a PL/SQL Program to display the number in Reverse Order
 
@@ -72,12 +124,27 @@ Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
 - Declare a variable `n` and assign a value (e.g., 1535).
 - Use a loop to extract each digit using modulo and reverse the number.
 - Display the reversed number.
+```
+DECLARE
+    n NUMBER := 1535;
+    rev NUMBER := 0;
+    digit NUMBER;
+BEGIN
+    WHILE n > 0 LOOP
+        digit := MOD(n, 10);
+        rev := rev * 10 + digit;
+        n := TRUNC(n / 10);
+    END LOOP;
 
+    DBMS_OUTPUT.PUT_LINE('Reversed number is: ' || rev);
+END;
+/
+```
 **Expected Output:**  
 n = 1535  
 Reversed number is 5351
+<img width="342" height="126" alt="image" src="https://github.com/user-attachments/assets/01ab3a37-2ff3-49e8-a100-2318372e409c" />
 
----
 
 ## 5. Write a PL/SQL program to find the largest of three numbers
 
@@ -85,10 +152,33 @@ Reversed number is 5351
 - Declare three numeric variables `a`, `b`, and `c`.
 - Use nested `IF-ELSIF-ELSE` conditions to find the largest among the three.
 - Display the largest number.
+```
+sql
+SET SERVEROUTPUT ON
 
+DECLARE
+    a NUMBER := 10;
+    b NUMBER := 9;
+    c NUMBER := 15;
+    largest NUMBER;
+BEGIN
+    IF a >= b AND a >= c THEN
+        largest := a;
+    ELSIF b >= c THEN
+        largest := b;
+    ELSE
+        largest := c;
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE('a = ' || a || ', b = ' || b || ', c = ' || c);
+    DBMS_OUTPUT.PUT_LINE('Largest of three numbers is ' || largest);
+END;
+/
+```
 **Expected Output:**  
 a = 10, b = 9, c = 15  
 Largest of three number is 15
+<img width="332" height="115" alt="image" src="https://github.com/user-attachments/assets/2eaec0d0-4d18-4d2d-8917-af6d5ed11abd" />
 
 ## RESULT
 Thus, the PL/SQL programs using variables, conditionals, and loops were executed successfully.
