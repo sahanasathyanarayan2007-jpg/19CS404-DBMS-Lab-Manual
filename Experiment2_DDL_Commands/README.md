@@ -106,122 +106,270 @@ CREATE TABLE Table_Name (
 **Question 1**
 --
 -- Paste Question 1 here
+```
+Insert a product with ProductID 104, Name Tablet, and Category Electronics into the Products table, where Price and Stock should use default values.
 
-```sql
--- Paste your SQL code below for Question 1
+For example:
+
+Test	Result
+SELECT ProductID, Name, Category, Price, Stock 
+FROM Products 
+WHERE ProductID = 104;
+ProductID   Name        Category     Price       Stock
+----------  ----------  -----------  ----------  ----------
+104         Tablet      Electronics  100         50
 ```
 
 **Output:**
+```
+INSERT INTO PRODUCTS (PRODUCTID,NAME,CATEGORY) VALUES (104,'Tablet','Electronics');
+```
+<img width="1262" height="277" alt="image" src="https://github.com/user-attachments/assets/07c773b2-a488-4c87-9a5b-218e7785a4bc" />
 
-![Output1](output.png)
 
 **Question 2**
 ---
--- Paste Question 2 here
+```
+Write an SQL query to add two new columns, designation and net_salary, to the table Companies. The designation column should have a data type of varchar(50), and the net_salary column should have a data type of number.
 
-```sql
--- Paste your SQL code below for Question 2
+ 
+
+ 
+
+For example:
+
+Test	Result
+pragma table_info('Companies');
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           id          int         0                       0
+1           name        varchar(50  0                       0
+2           address     text        0                       0
+3           email       varchar(50  0                       0
+4           phone       varchar(10  0                       0
+5           designatio  varchar(50  0                       0
+6           net_salary  number      0                       0
+
 ```
 
 **Output:**
-
-![Output2](output.png)
+```
+ALTER TABLE companies ADD COLUMN designation varchar(50);
+alter table companies add column net_salary number;
+```
+<img width="1187" height="342" alt="image" src="https://github.com/user-attachments/assets/d22fb1a4-5aec-4aba-abce-c0ef19654d85" />
 
 **Question 3**
 ---
--- Paste Question 3 here
+```
+create a table named jobs including columns job_id, job_title, min_salary and max_salary, and make sure that, the default value for job_title is blank and min_salary is 8000 and max_salary is NULL will be entered automatically at the time of insertion if no value assigned for the specified columns.
+For example:
 
-```sql
--- Paste your SQL code below for Question 3
+Test	Result
+INSERT INTO jobs (job_id, job_title, min_salary, max_salary) VALUES (1, 'Software Engineer', 9000, 15000);
+SELECT * FROM jobs;
+job_id      job_title          min_salary  max_salary
+----------  -----------------  ----------  ----------
+1           Software Engineer  9000        15000
 ```
 
 **Output:**
+```
+create table jobs (job_id int,job_title varchar(50) default '',min_salary int default 8000,max_salary int defualt null);
+```
+<img width="1197" height="297" alt="image" src="https://github.com/user-attachments/assets/dec4fdda-573c-4c8e-aaa0-85412ab714c9" />
 
-![Output3](output.png)
 
 **Question 4**
 ---
--- Paste Question 4 here
+```
+Create a table named Locations with the following columns:
 
-```sql
--- Paste your SQL code below for Question 4
+LocationID as INTEGER
+LocationName as TEXT
+Address as TEXT
+For example:
+
+Test	Result
+pragma table_info('Locations');
+cid       name             type        notnull     dflt_value  pk
+--------  ---------------  ----------  ----------  ----------  ----------
+0         LocationID       INTEGER     0                       0
+1         LocationName     TEXT        0                       0
+2         Address          TEXT        0                       0
 ```
 
 **Output:**
 
-![Output4](output.png)
+```
+create table Locations (LocationID INTEGER,LocationName TEXT,Address TEXT);
+```
+<img width="1181" height="342" alt="image" src="https://github.com/user-attachments/assets/48e43258-9829-44c1-a880-f0b458ba0ceb" />
 
 **Question 5**
----
--- Paste Question 5 here
+```
+In the Books table, insert a record where some fields are NULL, another record where all fields are filled without any NULL values, and a third record where some fields are filled, and others are left as NULL.
 
-```sql
--- Paste your SQL code below for Question 5
+ISBN             Title                      Author           Publisher   Year
+---------------  -------------------------  ---------------  ----------  ----------
+978-1234567890   Introduction to AI         John Doe
+978-9876543210   Deep Learning              Jane Doe         TechPress   2022
+978-1122334455   Cybersecurity Essentials   Alice Smith                  2021
+For example:
+
+Test	Result
+SELECT * FROM Books;
+ISBN             Title                      Author           Publisher   Year
+---------------  -------------------------  ---------------  ----------  ----------
+978-1234567890   Introduction to AI         John Doe
+978-9876543210   Deep Learning              Jane Doe         TechPress   2022
+978-1122334455   Cybersecurity Essentials   Alice Smith                  2021
 ```
 
 **Output:**
 
-![Output5](output.png)
+```
+insert into books (ISBN,Title,Author,Publisher,Year) Values ('978-1234567890','Introduction to AI','John Doe',null,null);
+insert into books (ISBN,Title,Author,Publisher,Year) Values('978-9876543210','Deep Learning','Jane Doe','TechPress',2022);
+insert into books (ISBN,Title,Author,Publisher,Year) Values('978-1122334455','Cybersecurity Essentials',   'Alice Smith',NULL,  2021);
+```
+<img width="1232" height="247" alt="image" src="https://github.com/user-attachments/assets/d7adab44-28a1-40cb-9e03-19420645f1f1" />
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+```
+Create a table named Employees with the following constraints:
 
-```sql
--- Paste your SQL code below for Question 6
+EmployeeID should be the primary key.
+FirstName and LastName should be NOT NULL.
+Email should be unique.
+Salary should be greater than 0.
+DepartmentID should be a foreign key referencing the Departments table.
+For example:
+
+Test	Result
+-- Attempt to insert a record with NULL FirstName
+INSERT INTO Employees (EmployeeID, FirstName, LastName, Email, Salary, DepartmentID)
+VALUES (1, NULL, 'Doe', 'john.doe@example.com', 50000, 1);
+Error: NOT NULL constraint failed: Employees.FirstName
+
 ```
 
 **Output:**
 
-![Output6](output.png)
+```
+create table Employees (EmployeeID INT PRIMARY KEY,FirstName varchar(20) not null,LastName varchar(20) not null,Email varchar(50) unique,salary number check (salary>0),DepartmentID INT, FOREIGN KEY (DepartmentID) references Departments(DepartmentID));
+```
+<img width="1207" height="447" alt="image" src="https://github.com/user-attachments/assets/1105e5ea-6a3c-4ecf-aa75-af3d1fac11e8" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+```
+Insert all books from Out_of_print_books into Books
 
-```sql
--- Paste your SQL code below for Question 7
+Table attributes are ISBN, Title, Author, Publisher, YearPublished
+
+For example:
+
+Test	Result
+select * from Books;
+ISBN            Title           Author              Publisher      YearPublished
+--------------  --------------  ------------------  -------------  -------------
+978-1234567890  The Lost World  Arthur Conan Doyle  Vintage Books  1912
+978-0987654321  Gone with the   Margaret Mitchell   Macmillan      1936
+978-1122334455  Moby Dick       Herman Melville     Harper & Brot  1851
 ```
 
 **Output:**
-
-![Output7](output.png)
+```
+INSERT into books (ISBN, Title, Author, Publisher, YearPublished) select ISBN, Title, Author, Publisher, YearPublished from Out_of_print_books;
+```
+<img width="1190" height="277" alt="image" src="https://github.com/user-attachments/assets/530abcee-4bf3-4ec7-9b56-1ade2a1de4c7" />
 
 **Question 8**
----
--- Paste Question 8 here
+```
+Create a table named Products with the following constraints:
 
-```sql
--- Paste your SQL code below for Question 8
+ProductID should be the primary key.
+ProductName should be NOT NULL.
+Price is of real datatype and should be greater than 0.
+Stock is of integer datatype and should be greater than or equal to 0.
+For example:
+
+Test	Result
+INSERT INTO Products
+VALUES (1, NULL,0,5);
+Error: NOT NULL constraint failed: Products.ProductName
 ```
 
 **Output:**
 
-![Output8](output.png)
+```
+create table Products (Productid int primary key,ProductName varchar(100) not null,Price real check (Price>0),Stock int check (stock >=0)); 
+```
+<img width="1190" height="277" alt="image" src="https://github.com/user-attachments/assets/4c9a814e-7178-41ba-adbc-ef7336f19989" />
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+```
+Create a table named Orders with the following constraints:
+OrderID as INTEGER should be the primary key.
+OrderDate as DATE should be not NULL.
+CustomerID as INTEGER should be a foreign key referencing Customers(CustomerID).
+For example:
 
-```sql
--- Paste your SQL code below for Question 9
+Test	Result
+INSERT INTO Customers (CustomerID, FirstName, LastName, Email) VALUES (1, 'Alice', 'Johnson', 'alice.johnson@example.com');
+INSERT INTO Orders (OrderID, OrderDate, CustomerID) VALUES (1, '2024-08-01', 1);
+select * from orders;
+OrderID     OrderDate   CustomerID
+----------  ----------  ----------
+1           2024-08-01  1
+
 ```
 
 **Output:**
+```
+create table Orders (OrderID int primary key,OrderDate date not null,CustomerID int,Foreign key(CustomerID) references Customers(CustomerID));
+```
+<img width="1186" height="246" alt="image" src="https://github.com/user-attachments/assets/69b700eb-8978-497e-b48b-2cc3849aa296" />
 
-![Output9](output.png)
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+```
+Write a SQL query to Add a new column State as text in the Student_details table.
 
-```sql
--- Paste your SQL code below for Question 10
+Sample table: Student_details
+
+ cid              name             type   notnull     dflt_value  pk
+---------------  ---------------  -----  ----------  ----------  ----------
+0                RollNo           int    0                       1
+1                Name             VARCH  1                       0
+2                Gender           TEXT   1                       0
+3                Subject          VARCH  0                       0
+4                MARKS            INT (  0                       0
+For example:
+
+Test	Result
+pragma table_info('Student_details');
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           RollNo      int         0                       1
+1           Name        VARCHAR(10  1                       0
+2           Gender      TEXT        1                       0
+3           Subject     VARCHAR(30  0                       0
+4           MARKS       INT (3)     0                       0
+5           State       TEXT        0                       0
+
 ```
 
 **Output:**
+<img width="1201" height="372" alt="image" src="https://github.com/user-attachments/assets/b2a2ee2e-bf33-4ac3-967d-ae25e0dba182" />
 
-![Output10](output.png)
 
 
 ## RESULT
